@@ -1,4 +1,3 @@
-
 from item import Item
 
 
@@ -12,9 +11,6 @@ class EBook(Item):
 
     def loan_days(self):
         return 7
-
-    def describe(self):
-        return f"{self.title} by {self.author} (e-book, {self.size} MB)"
 
     def __repr__(self):
         return f"EBook({self.title!r}, {self.author!r}, {self.size})"

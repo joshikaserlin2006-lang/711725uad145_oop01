@@ -1,12 +1,15 @@
-
 class Member:
-    def __init__(self, name, limit=3):
+    def __init__(self, name, limit=2):
         self.name = name
         self.limit = limit
-        self.borrowed = []
+        self._books = []
 
-    def can_borrow(self):
-        return len(self.borrowed) < self.limit
+    @property
+    def books(self):
+        return self._books
 
     def record(self, item):
-        self.borrowed.append(item)
+        self._books.append(item)
+
+    def can_borrow(self):
+        return len(self._books) < self.limit
